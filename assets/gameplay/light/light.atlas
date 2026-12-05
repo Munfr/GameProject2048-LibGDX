@@ -1,0 +1,152 @@
+
+light.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+background_light
+  rotate: false
+  xy: 2, 2
+  size: 800, 1000
+  orig: 800, 1000
+  offset: 0, 0
+  index: -1
+tile_1024_light
+  rotate: false
+  xy: 804, 842
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+tile_128_light
+  rotate: false
+  xy: 804, 680
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+tile_16_light
+  rotate: false
+  xy: 804, 518
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+tile_2048_light
+  rotate: false
+  xy: 804, 356
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+tile_256_light
+  rotate: false
+  xy: 804, 194
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+tile_2_light
+  rotate: false
+  xy: 804, 32
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+
+light2.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+board_light
+  rotate: false
+  xy: 2, 246
+  size: 704, 704
+  orig: 704, 704
+  offset: 0, 0
+  index: -1
+button_exit_light
+  rotate: false
+  xy: 2, 164
+  size: 240, 80
+  orig: 240, 80
+  offset: 0, 0
+  index: -1
+button_pause_light
+  rotate: false
+  xy: 708, 870
+  size: 240, 80
+  orig: 240, 80
+  offset: 0, 0
+  index: -1
+button_play_light
+  rotate: false
+  xy: 2, 82
+  size: 240, 80
+  orig: 240, 80
+  offset: 0, 0
+  index: -1
+button_restart_light
+  rotate: false
+  xy: 244, 164
+  size: 240, 80
+  orig: 240, 80
+  offset: 0, 0
+  index: -1
+button_theme_light
+  rotate: false
+  xy: 708, 788
+  size: 240, 80
+  orig: 240, 80
+  offset: 0, 0
+  index: -1
+particle
+  rotate: false
+  xy: 950, 886
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+tile_32_light
+  rotate: false
+  xy: 708, 626
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+tile_4_light
+  rotate: false
+  xy: 708, 464
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+tile_512_light
+  rotate: false
+  xy: 708, 302
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+tile_64_light
+  rotate: false
+  xy: 244, 2
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+tile_8_light
+  rotate: false
+  xy: 486, 84
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+tile_empty_light
+  rotate: false
+  xy: 648, 84
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1

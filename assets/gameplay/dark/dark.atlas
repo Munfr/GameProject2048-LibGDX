@@ -1,0 +1,152 @@
+
+dark.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+background_dark
+  rotate: false
+  xy: 2, 2
+  size: 800, 1000
+  orig: 800, 1000
+  offset: 0, 0
+  index: -1
+tile_1024_dark
+  rotate: false
+  xy: 804, 842
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+tile_128_dark
+  rotate: false
+  xy: 804, 680
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+tile_16_dark
+  rotate: false
+  xy: 804, 518
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+tile_2048_dark
+  rotate: false
+  xy: 804, 356
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+tile_256_dark
+  rotate: false
+  xy: 804, 194
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+tile_2_dark
+  rotate: false
+  xy: 804, 32
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+
+dark2.png
+size: 1024, 1024
+format: RGBA8888
+filter: Nearest, Nearest
+repeat: none
+board_dark
+  rotate: false
+  xy: 2, 246
+  size: 704, 704
+  orig: 704, 704
+  offset: 0, 0
+  index: -1
+button_exit_dark
+  rotate: false
+  xy: 2, 164
+  size: 240, 80
+  orig: 240, 80
+  offset: 0, 0
+  index: -1
+button_pause_dark
+  rotate: false
+  xy: 708, 870
+  size: 240, 80
+  orig: 240, 80
+  offset: 0, 0
+  index: -1
+button_play_dark
+  rotate: false
+  xy: 2, 82
+  size: 240, 80
+  orig: 240, 80
+  offset: 0, 0
+  index: -1
+button_restart_dark
+  rotate: false
+  xy: 244, 164
+  size: 240, 80
+  orig: 240, 80
+  offset: 0, 0
+  index: -1
+button_theme_dark
+  rotate: false
+  xy: 708, 788
+  size: 240, 80
+  orig: 240, 80
+  offset: 0, 0
+  index: -1
+particle
+  rotate: false
+  xy: 950, 886
+  size: 64, 64
+  orig: 64, 64
+  offset: 0, 0
+  index: -1
+tile_32_dark
+  rotate: false
+  xy: 708, 626
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+tile_4_dark
+  rotate: false
+  xy: 708, 464
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+tile_512_dark
+  rotate: false
+  xy: 708, 302
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+tile_64_dark
+  rotate: false
+  xy: 244, 2
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+tile_8_dark
+  rotate: false
+  xy: 486, 84
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
+tile_empty_dark
+  rotate: false
+  xy: 648, 84
+  size: 160, 160
+  orig: 160, 160
+  offset: 0, 0
+  index: -1
