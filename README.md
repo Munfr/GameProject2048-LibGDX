@@ -32,6 +32,8 @@ Igralec mora načrtovati svoje poteze, saj se z vsako uspešno potezo na igralni
 
 - Java
 - LibGDX
-- Ashley ECS
-- Scene2D
-- FreeType
+- Gradle
+- TexturePacker
+- Hiero
+- AssetManager
+- Gdx particle editor
