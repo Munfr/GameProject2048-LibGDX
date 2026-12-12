@@ -6,6 +6,7 @@ import com.badlogic.gdx.audio.Sound;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.ParticleEffect;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
+import com.badlogic.gdx.scenes.scene2d.ui.Skin;
 
 public class AssetDescriptors {
     public static final AssetDescriptor<TextureAtlas> LIGHT_GAMEPLAY =
@@ -37,6 +38,9 @@ public class AssetDescriptors {
 
     public static final AssetDescriptor<ParticleEffect> MERGE_EFFECT =
         new AssetDescriptor<>(AssetPaths.MERGE_EFFECT, ParticleEffect.class);
+
+    public static final AssetDescriptor<Skin> UI_SKIN =
+        new AssetDescriptor<>("skin/uiskin.json", Skin.class);
 
     private AssetDescriptors() {
     }
