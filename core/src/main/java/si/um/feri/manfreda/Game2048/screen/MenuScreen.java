@@ -2,6 +2,7 @@ package si.um.feri.manfreda.Game2048.screen;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.Skin;
@@ -29,6 +30,9 @@ public class MenuScreen extends ScreenAdapter {
     private TextureAtlas atlas;
     private Sound clickSound;
 
+    private boolean darkMode;
+    private String theme;
+
     public MenuScreen(Game2048 game) {
         this.game = game;
     }
@@ -44,8 +48,13 @@ public class MenuScreen extends ScreenAdapter {
             AssetDescriptors.UI_SKIN
         );
 
+        darkMode = game.getGamePreferences().isDarkMode();
+
+        theme = darkMode ? RegionNames.DARK : RegionNames.LIGHT;
+
         atlas = game.getAssetManager().get(
-            AssetDescriptors.DARK_GAMEPLAY
+            darkMode ? AssetDescriptors.DARK_GAMEPLAY
+                : AssetDescriptors.LIGHT_GAMEPLAY
         );
 
         clickSound = game.getAssetManager().get(
@@ -56,6 +65,8 @@ public class MenuScreen extends ScreenAdapter {
         Gdx.input.setInputProcessor(stage);
 
         createMenu();
+
+        game.setGameplayActive(false);
     }
 
     private void createMenu() {
@@ -67,7 +78,7 @@ public class MenuScreen extends ScreenAdapter {
 
         // logo igre
         Image logo = new Image(
-            atlas.findRegion(RegionNames.TILE_2048 + RegionNames.DARK)
+            atlas.findRegion(RegionNames.TILE_2048 + theme)
         );
 
         // slogan
@@ -77,9 +88,12 @@ public class MenuScreen extends ScreenAdapter {
             "title-white"
         );
 
+        slogan.setColor(darkMode ? Color.WHITE : Color.BLACK);
+
         // gumbi
         TextButton playButton = new TextButton("PLAY", skin);
         TextButton leaderboardButton = new TextButton("LEADERBOARD", skin);
+        TextButton settingsButton = new TextButton("SETTINGS", skin);
         TextButton quitButton = new TextButton("QUIT", skin);
 
         // dodajanje gradnikov v tabelo
@@ -95,6 +109,9 @@ public class MenuScreen extends ScreenAdapter {
         table.add(leaderboardButton).size(280, 60).padBottom(15);
         table.row();
 
+        table.add(settingsButton).size(280, 60).padBottom(15);
+        table.row();
+
         table.add(quitButton).size(280, 60);
 
         stage.addActor(table);
@@ -103,7 +120,9 @@ public class MenuScreen extends ScreenAdapter {
         leaderboardButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                clickSound.play(0.5f);
+                if (game.getGamePreferences().isSoundEnabled()) {
+                    clickSound.play(0.5f);
+                }
 
                 game.setScreen(new LeaderboardScreen(game));
                 dispose();
@@ -113,23 +132,46 @@ public class MenuScreen extends ScreenAdapter {
         quitButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                clickSound.play(0.5f);
+                if (game.getGamePreferences().isSoundEnabled()) {
+                    clickSound.play(0.5f);
+                }
 
                 Gdx.app.exit();
+            }
+        });
+
+        settingsButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                if (game.getGamePreferences().isSoundEnabled()) {
+                    clickSound.play(0.5f);
+                }
+
+                game.setScreen(new SettingsScreen(game));
+                dispose();
             }
         });
 
         playButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                clickSound.play(0.5f);
+                if (game.getGamePreferences().isSoundEnabled()) {
+                    clickSound.play(0.5f);
+                }
+
+                game.setScreen(new GameplayScreen(game));
+                dispose();
             }
         });
     }
 
     @Override
     public void render(float delta) {
-        ScreenUtils.clear(0.082f, 0.090f, 0.110f, 1f);
+        if (game.getGamePreferences().isDarkMode()) {
+            ScreenUtils.clear(0.082f, 0.090f, 0.110f, 1f);
+        } else {
+            ScreenUtils.clear(0.98f, 0.96f, 0.92f, 1f);
+        }
 
         stage.act(delta);
         stage.draw();

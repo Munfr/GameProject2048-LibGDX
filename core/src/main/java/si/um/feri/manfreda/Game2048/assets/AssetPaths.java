@@ -10,13 +10,14 @@ public class AssetPaths {
 
     // zvocni ucinki
     public static final String CLICK_SOUND = "sounds/click_001.ogg";
-    public static final String MOVE_SOUND = "sounds/tick_001.ogg";
-    public static final String MERGE_SOUND = "sounds/pluck_001.ogg";
+    public static final String MOVE_SOUND = "sounds/blipSelect.wav";
+    public static final String MERGE_SOUND = "sounds/merge.wav";
     public static final String WIN_SOUND = "sounds/confirmation_004.ogg";
     public static final String GAME_OVER_SOUND = "sounds/bong_001.ogg";
 
     // glasba
-    public static final String BACKGROUND_MUSIC = "music/12. Voyage.mp3";
+    public static final String MENU_MUSIC = "music/2048_menu_music.mp3";
+    public static final String GAMEPLAY_MUSIC = "music/12. Voyage.mp3";
 
     // sistem delcev
     public static final String MERGE_EFFECT = "particles/mergeEffect.p";

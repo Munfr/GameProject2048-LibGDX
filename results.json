@@ -1,0 +1,302 @@
+[
+{
+	"playerName": "Player 1",
+	"score": 20000,
+	"boardSize": 3
+},
+{
+	"playerName": "Player 2",
+	"score": 19150,
+	"boardSize": 3
+},
+{
+	"playerName": "Player 3",
+	"score": 18300,
+	"boardSize": 3
+},
+{
+	"playerName": "Player 4",
+	"score": 17450,
+	"boardSize": 3
+},
+{
+	"playerName": "Player 5",
+	"score": 16600,
+	"boardSize": 3
+},
+{
+	"playerName": "Player 6",
+	"score": 15750,
+	"boardSize": 3
+},
+{
+	"playerName": "Player 7",
+	"score": 14900,
+	"boardSize": 3
+},
+{
+	"playerName": "Player 8",
+	"score": 14050,
+	"boardSize": 3
+},
+{
+	"playerName": "Player 9",
+	"score": 13200,
+	"boardSize": 3
+},
+{
+	"playerName": "Player 10",
+	"score": 12350,
+	"boardSize": 3
+},
+{
+	"playerName": "Player 11",
+	"score": 11500,
+	"boardSize": 3
+},
+{
+	"playerName": "Player 12",
+	"score": 10650,
+	"boardSize": 3
+},
+{
+	"playerName": "Player 13",
+	"score": 9800,
+	"boardSize": 3
+},
+{
+	"playerName": "Player 14",
+	"score": 8950,
+	"boardSize": 3
+},
+{
+	"playerName": "Player 15",
+	"score": 8100,
+	"boardSize": 3
+},
+{
+	"playerName": "Player 16",
+	"score": 7250,
+	"boardSize": 3
+},
+{
+	"playerName": "Player 17",
+	"score": 6400,
+	"boardSize": 3
+},
+{
+	"playerName": "Player 18",
+	"score": 5550,
+	"boardSize": 3
+},
+{
+	"playerName": "Player 19",
+	"score": 4700,
+	"boardSize": 3
+},
+{
+	"playerName": "Player 20",
+	"score": 3850,
+	"boardSize": 3
+},
+{
+	"playerName": "Player 1",
+	"score": 40000,
+	"boardSize": 4
+},
+{
+	"playerName": "Player 2",
+	"score": 38300,
+	"boardSize": 4
+},
+{
+	"playerName": "Player 3",
+	"score": 36600,
+	"boardSize": 4
+},
+{
+	"playerName": "Player 4",
+	"score": 34900,
+	"boardSize": 4
+},
+{
+	"playerName": "Player 5",
+	"score": 33200,
+	"boardSize": 4
+},
+{
+	"playerName": "Player 6",
+	"score": 31500,
+	"boardSize": 4
+},
+{
+	"playerName": "Player 7",
+	"score": 29800,
+	"boardSize": 4
+},
+{
+	"playerName": "Player 8",
+	"score": 28100,
+	"boardSize": 4
+},
+{
+	"playerName": "Player 9",
+	"score": 26400,
+	"boardSize": 4
+},
+{
+	"playerName": "Player 10",
+	"score": 24700,
+	"boardSize": 4
+},
+{
+	"playerName": "Player 11",
+	"score": 23000,
+	"boardSize": 4
+},
+{
+	"playerName": "Player 12",
+	"score": 21300,
+	"boardSize": 4
+},
+{
+	"playerName": "Player 13",
+	"score": 19600,
+	"boardSize": 4
+},
+{
+	"playerName": "Player 14",
+	"score": 17900,
+	"boardSize": 4
+},
+{
+	"playerName": "Player 15",
+	"score": 16200,
+	"boardSize": 4
+},
+{
+	"playerName": "Player 16",
+	"score": 14500,
+	"boardSize": 4
+},
+{
+	"playerName": "Player 17",
+	"score": 12800,
+	"boardSize": 4
+},
+{
+	"playerName": "Player 18",
+	"score": 11100,
+	"boardSize": 4
+},
+{
+	"playerName": "Player 19",
+	"score": 9400,
+	"boardSize": 4
+},
+{
+	"playerName": "Player 20",
+	"score": 7700,
+	"boardSize": 4
+},
+{
+	"playerName": "Player 1",
+	"score": 60000,
+	"boardSize": 5
+},
+{
+	"playerName": "Player 2",
+	"score": 57450,
+	"boardSize": 5
+},
+{
+	"playerName": "Player 3",
+	"score": 54900,
+	"boardSize": 5
+},
+{
+	"playerName": "Player 4",
+	"score": 52350,
+	"boardSize": 5
+},
+{
+	"playerName": "Player 5",
+	"score": 49800,
+	"boardSize": 5
+},
+{
+	"playerName": "Player 6",
+	"score": 47250,
+	"boardSize": 5
+},
+{
+	"playerName": "Player 7",
+	"score": 44700,
+	"boardSize": 5
+},
+{
+	"playerName": "Player 8",
+	"score": 42150,
+	"boardSize": 5
+},
+{
+	"playerName": "Player 9",
+	"score": 39600,
+	"boardSize": 5
+},
+{
+	"playerName": "Player 10",
+	"score": 37050,
+	"boardSize": 5
+},
+{
+	"playerName": "Player 11",
+	"score": 34500,
+	"boardSize": 5
+},
+{
+	"playerName": "Player 12",
+	"score": 31950,
+	"boardSize": 5
+},
+{
+	"playerName": "Player 13",
+	"score": 29400,
+	"boardSize": 5
+},
+{
+	"playerName": "Player 14",
+	"score": 26850,
+	"boardSize": 5
+},
+{
+	"playerName": "Player 15",
+	"score": 24300,
+	"boardSize": 5
+},
+{
+	"playerName": "Player 16",
+	"score": 21750,
+	"boardSize": 5
+},
+{
+	"playerName": "Player 17",
+	"score": 19200,
+	"boardSize": 5
+},
+{
+	"playerName": "Player 18",
+	"score": 16650,
+	"boardSize": 5
+},
+{
+	"playerName": "Player 19",
+	"score": 14100,
+	"boardSize": 5
+},
+{
+	"playerName": "Player 20",
+	"score": 11550,
+	"boardSize": 5
+}
+]

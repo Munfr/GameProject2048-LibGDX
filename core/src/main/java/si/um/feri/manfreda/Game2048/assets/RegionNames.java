@@ -32,6 +32,9 @@ public class RegionNames {
     // delci
     public static final String PARTICLE = "particle";
 
+    public static final String SUN = "sun";
+    public static final String MOON = "moon";
+
     private RegionNames() {
     }
 }

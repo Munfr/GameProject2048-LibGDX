@@ -2,6 +2,7 @@ package si.um.feri.manfreda.Game2048.screen;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.ScreenAdapter;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.ui.Label;
@@ -12,6 +13,12 @@ import com.badlogic.gdx.scenes.scene2d.utils.ClickListener;
 import com.badlogic.gdx.utils.ScreenUtils;
 import com.badlogic.gdx.utils.viewport.FitViewport;
 import com.badlogic.gdx.audio.Sound;
+import com.badlogic.gdx.scenes.scene2d.ui.ScrollPane;
+import com.badlogic.gdx.utils.Array;
+import si.um.feri.manfreda.Game2048.model.GameResult;
+import com.badlogic.gdx.scenes.scene2d.ui.SelectBox;
+import com.badlogic.gdx.scenes.scene2d.utils.ChangeListener;
+import com.badlogic.gdx.scenes.scene2d.Actor;
 
 import si.um.feri.manfreda.Game2048.Game2048;
 import si.um.feri.manfreda.Game2048.assets.AssetDescriptors;
@@ -23,6 +30,10 @@ public class LeaderboardScreen extends ScreenAdapter {
     private Stage stage;
     private Skin skin;
     private Sound clickSound;
+    private Table resultsTable;
+    private SelectBox<Integer> boardSizeSelect;
+
+    private boolean darkMode;
 
     public LeaderboardScreen(Game2048 game) {
         this.game = game;
@@ -30,6 +41,8 @@ public class LeaderboardScreen extends ScreenAdapter {
 
     @Override
     public void show() {
+
+        darkMode = game.getGamePreferences().isDarkMode();
 
         stage = new Stage(
             new FitViewport(GameConfig.WORLD_WIDTH, GameConfig.WORLD_HEIGHT)
@@ -58,14 +71,30 @@ public class LeaderboardScreen extends ScreenAdapter {
         // naslov
         Label title = new Label("LEADERBOARD", skin, "title");
         title.setFontScale(1.3f);
+        title.setColor(darkMode ? Color.WHITE : Color.BLACK);
 
-        table.add(title).colspan(3).padBottom(10);
+        table.add(title).colspan(3).padBottom(10).padTop(10);
         table.row();
 
         // podnaslov
         Label subtitle = new Label("Top players", skin, "white");
+        subtitle.setColor(darkMode ? Color.WHITE : Color.BLACK);
 
-        table.add(subtitle).colspan(3).padBottom(35);
+        table.add(subtitle).colspan(3).padBottom(20);
+        table.row();
+
+        // izbira velikosti mreze
+        boardSizeSelect = new SelectBox<>(skin);
+        boardSizeSelect.setItems(3, 4, 5);
+        boardSizeSelect.setSelected(
+            game.getGamePreferences().getBoardSize()
+        );
+
+        table.add(boardSizeSelect)
+            .colspan(3)
+            .width(150)
+            .padBottom(25);
+
         table.row();
 
         // glava tabele
@@ -73,14 +102,26 @@ public class LeaderboardScreen extends ScreenAdapter {
         table.add(new Label("PLAYER", skin)).width(240).left();
         table.add(new Label("SCORE", skin)).width(140).right();
 
-        table.row().padTop(20);
+        table.row();
 
-        // hardcoded rezultati
-        addPlayerRow(table, 1, "Luka", 24580);
-        addPlayerRow(table, 2, "Maj", 18420);
-        addPlayerRow(table, 3, "Matija", 15360);
-        addPlayerRow(table, 4, "Alex", 9840);
-        addPlayerRow(table, 5, "David", 6120);
+        // tabela za rezultate
+        resultsTable = new Table();
+        resultsTable.top();
+
+        // prikaz rezultatov
+        updateLeaderboard();
+
+        // omogocimo navpicno pomikanje
+        ScrollPane scrollPane = new ScrollPane(resultsTable);
+        scrollPane.setScrollingDisabled(true, false);
+
+        table.add(scrollPane)
+            .colspan(3)
+            .width(440)
+            .height(185) // omeji st prikazanih igralcev na 5
+            .padTop(20);
+
+        table.row();
 
         // back gumb
         TextButton backButton = new TextButton("BACK", skin);
@@ -88,20 +129,58 @@ public class LeaderboardScreen extends ScreenAdapter {
         table.add(backButton)
             .colspan(3)
             .size(280, 60)
-            .padTop(35);
+            .padTop(0);
 
         stage.addActor(table);
 
-        // poslusalec za zaznavanje klikan a back
+        // poslusalec za spremembo velikosti mreze
+        boardSizeSelect.addListener(new ChangeListener() {
+            @Override
+            public void changed(ChangeEvent event, Actor actor) {
+                updateLeaderboard();
+                scrollPane.setScrollY(0);
+            }
+        });
+
+        // poslusalec za klik na back
         backButton.addListener(new ClickListener() {
             @Override
             public void clicked(InputEvent event, float x, float y) {
-                clickSound.play(0.5f);
+
+                if (game.getGamePreferences().isSoundEnabled()) {
+                    clickSound.play(0.5f);
+                }
 
                 game.setScreen(new MenuScreen(game));
                 dispose();
             }
         });
+    }
+
+    private void updateLeaderboard() {
+
+        // odstranimo prejsnje rezultate iz tabele
+        resultsTable.clear();
+
+        // pridobimo izbrano velikost mreze
+        int boardSize = boardSizeSelect.getSelected();
+
+        // pridobimo filtrirane rezultate
+        Array<GameResult> results =
+            game.getGameManager().getResultsByBoardSize(boardSize);
+
+        // prikazemo rezultate
+        for (int i = 0; i < results.size; i++) {
+
+            GameResult result = results.get(i);
+
+            addPlayerRow(
+                resultsTable,
+                i + 1,
+                result.getPlayerName(),
+                result.getScore()
+            );
+        }
     }
 
     private void addPlayerRow(Table table, int rank, String name, int score) {
@@ -110,6 +189,9 @@ public class LeaderboardScreen extends ScreenAdapter {
         Label rankLabel = new Label(rank + ".", skin, "white");
         Label nameLabel = new Label(name, skin, "white");
         Label scoreLabel = new Label(String.valueOf(score), skin);
+
+        nameLabel.setColor(darkMode ? Color.WHITE : Color.BLACK);
+        rankLabel.setColor(darkMode ? Color.WHITE : Color.BLACK);
 
         // dodajanje podatkov v tri stolpce
         table.add(rankLabel).width(60).left().padBottom(15);
@@ -121,8 +203,11 @@ public class LeaderboardScreen extends ScreenAdapter {
 
     @Override
     public void render(float delta) {
-
-        ScreenUtils.clear(0.082f, 0.090f, 0.110f, 1f);
+        if (darkMode) {
+            ScreenUtils.clear(0.082f, 0.090f, 0.110f, 1f);
+        } else {
+            ScreenUtils.clear(0.98f, 0.96f, 0.92f, 1f);
+        }
 
         stage.act(delta);
         stage.draw();

@@ -33,8 +33,11 @@ public class AssetDescriptors {
     public static final AssetDescriptor<Sound> GAME_OVER_SOUND =
         new AssetDescriptor<>(AssetPaths.GAME_OVER_SOUND, Sound.class);
 
-    public static final AssetDescriptor<Music> BACKGROUND_MUSIC =
-        new AssetDescriptor<>(AssetPaths.BACKGROUND_MUSIC, Music.class);
+    public static final AssetDescriptor<Music> MENU_MUSIC =
+        new AssetDescriptor<>(AssetPaths.MENU_MUSIC, Music.class);
+
+    public static final AssetDescriptor<Music> GAMEPLAY_MUSIC =
+        new AssetDescriptor<>(AssetPaths.GAMEPLAY_MUSIC, Music.class);
 
     public static final AssetDescriptor<ParticleEffect> MERGE_EFFECT =
         new AssetDescriptor<>(AssetPaths.MERGE_EFFECT, ParticleEffect.class);

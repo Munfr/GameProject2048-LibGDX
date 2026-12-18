@@ -1,6 +1,7 @@
 package si.um.feri.manfreda.Game2048.screen;
 
 import com.badlogic.gdx.ScreenAdapter;
+import com.badlogic.gdx.graphics.Color;
 import com.badlogic.gdx.graphics.g2d.TextureAtlas;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.actions.Actions;
@@ -29,6 +30,9 @@ public class IntroScreen extends ScreenAdapter {
     private Sound winSound;
     private ParticleEffect mergeEffect;
 
+    private boolean darkMode;
+    private String theme;
+
     private static final float TILE_SIZE = 160f;
 
     private boolean animationFinished = false;
@@ -47,8 +51,13 @@ public class IntroScreen extends ScreenAdapter {
             AssetDescriptors.UI_SKIN
         );
 
+        darkMode = game.getGamePreferences().isDarkMode();
+
+        theme = darkMode ? RegionNames.DARK : RegionNames.LIGHT;
+
         atlas = game.getAssetManager().get(
-            AssetDescriptors.DARK_GAMEPLAY
+            darkMode ? AssetDescriptors.DARK_GAMEPLAY
+                : AssetDescriptors.LIGHT_GAMEPLAY
         );
 
         mergeSound = game.getAssetManager().get(
@@ -178,6 +187,8 @@ public class IntroScreen extends ScreenAdapter {
             "title-white"
         );
 
+        slogan.setColor(darkMode ? Color.WHITE : Color.BLACK);
+
         slogan.setAlignment(Align.center);
         slogan.setFontScale(1.2f);
         slogan.setSize(GameConfig.WORLD_WIDTH, 50);
@@ -203,7 +214,7 @@ public class IntroScreen extends ScreenAdapter {
 
         // pridobitev textur iz atlasa
         Image tile = new Image(
-            atlas.findRegion("tile_" + value + RegionNames.DARK)
+            atlas.findRegion("tile_" + value + theme)
         );
 
         tile.setSize(TILE_SIZE, TILE_SIZE);
@@ -218,7 +229,11 @@ public class IntroScreen extends ScreenAdapter {
 
     @Override
     public void render(float delta) {
-        ScreenUtils.clear(0.082f, 0.090f, 0.110f, 1f);
+        if (darkMode) {
+            ScreenUtils.clear(0.082f, 0.090f, 0.110f, 1f);
+        } else {
+            ScreenUtils.clear(0.98f, 0.96f, 0.92f, 1f);
+        }
 
         stage.act(delta); // posodablja vse actorje in izvaja njihove animacije
         stage.draw();
